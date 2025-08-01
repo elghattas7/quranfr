@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Noble Coran - Lecture en ligne en français</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Lisez le Noble Coran en ligne en français. Interface de lecture intuitive avec navigation page par page, zoom et recherche. Traduction française complète du Coran.">
+    <meta name="keywords" content="coran, quran français, lecture coran en ligne, coran pdf, islam, noble coran, traduction française, coran gratuit">
+    <meta name="author" content="Coran FR Reader">
+    
+    <style>
+        /* Reset et base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c5530;
+            --secondary-color: #d4af37;
+            --accent-color: #8b4513;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-color: #fefefe;
+            --bg-secondary: #f8f9fa;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-hover: 0 4px 20px rgba(0,0,0,0.15);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo .arabic {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.2rem;
+            direction: rtl;
+        }
+
+        .logo .french {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-secondary), white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Reader Section */
+        .reader-section {
+            padding: 2rem 0;
+            min-height: 80vh;
+        }
+
+        .reader-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .control-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pdf-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            text-align: center;
+            min-height: 600px;
+            position: relative;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 80vh;
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .loading-message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 400px;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .fallback-content {
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .fallback-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .fallback-content a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .fallback-content a:hover {
+            text-decoration: underline;
+        }
+
+        .method-info {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .reader-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .pdf-viewer {
+                height: 60vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="arabic">القرآن الكريم</span>
+                <span class="french">Le Noble Coran</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section id="accueil" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Lisez le Noble Coran en français</h2>
+                    <p>Découvrez la beauté et la sagesse du Coran avec notre interface de lecture intuitive et responsive.</p>
+                    <button id="startReading" class="cta-button">📖 Commencer la lecture</button>
+                    <button id="openPDFDirect" class="cta-button">🔗 Ouvrir le PDF directement</button>
+                    <button id="downloadPDF" class="cta-button">⬇️ Télécharger le PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PDF Reader Section -->
+        <section id="lecture" class="reader-section">
+            <div class="container">
+                <div id="methodInfo" class="method-info">
+                    Initialisation du lecteur...
+                </div>
+                
+                <div class="reader-controls">
+                    <button class="control-btn" onclick="openPDFDirect()">🔗 Ouvrir dans un nouvel onglet</button>
+                    <button class="control-btn" onclick="downloadPDF()">⬇️ Télécharger le PDF</button>
+                    <button class="control-btn" onclick="toggleFullscreen()">⛶ Plein écran</button>
+                </div>
+                
+                <div class="pdf-container" id="pdfContainer">
+                    <div id="loadingMessage" class="loading-message">
+                        <div class="spinner"></div>
+                        <p>Chargement du Coran...</p>
+                    </div>
+                    
+                    <!-- Zone d'affichage PDF -->
+                    <div id="pdfDisplay" style="display: none;">
+                        <!-- Les éléments PDF seront insérés ici -->
+                    </div>
+                    
+                    <!-- Fallback -->
+                    <div id="fallbackContent" class="fallback-content" style="display: none;">
+                        <h3>📖 Lecteur PDF Local</h3>
+                        <p>Votre navigateur ne peut pas afficher le PDF directement dans cette page.</p>
+                        <br>
+                        <p><strong>Options disponibles :</strong></p>
+                        <br>
+                        <button class="cta-button" onclick="openPDFDirect()">
+                            🔗 Ouvrir le PDF dans un nouvel onglet
+                        </button>
+                        <br>
+                        <button class="cta-button" onclick="downloadPDF()">
+                            ⬇️ Télécharger le fichier PDF
+                        </button>
+                        <br><br>
+                        <p style="font-size: 0.9em; color: #666;">
+                            Le fichier PDF se trouve dans le même dossier que cette page HTML.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Le Noble Coran - Lecture en ligne. Tous droits réservés.</p>
+            <p>Que la paix et les bénédictions d'Allah soient sur vous.</p>
+        </div>
+    </footer>
+
+    <script>
+        console.log('🚀 Lecteur de Coran Local initialisé');
+        
+        // Variables globales
+        let currentMethod = 'none';
+        
+        // Éléments DOM
+        const loadingMessage = document.getElementById('loadingMessage');
+        const pdfDisplay = document.getElementById('pdfDisplay');
+        const fallbackContent = document.getElementById('fallbackContent');
+        const methodInfo = document.getElementById('methodInfo');
+        const pdfContainer = document.getElementById('pdfContainer');
+        
+        function updateMethodInfo(message, type = 'info') {
+            if (methodInfo) {
+                methodInfo.textContent = message;
+                methodInfo.className = `method-info ${type}`;
+            }
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function showLoading(show) {
+            if (loadingMessage) {
+                loadingMessage.style.display = show ? 'flex' : 'none';
+            }
+        }
+        
+        function showPDFDisplay(show) {
+            if (pdfDisplay) {
+                pdfDisplay.style.display = show ? 'block' : 'none';
+            }
+        }
+        
+        function showFallback(show) {
+            if (fallbackContent) {
+                fallbackContent.style.display = show ? 'block' : 'none';
+            }
+        }
+        
+        function clearPDFDisplay() {
+            if (pdfDisplay) {
+                pdfDisplay.innerHTML = '';
+            }
+        }
+        
+
+        
+        function showFallbackOptions() {
+            console.log('📋 Affichage des options de fallback');
+            updateMethodInfo('❌ Aucune méthode d\'affichage ne fonctionne - Options alternatives disponibles', 'error');
+            
+            showLoading(false);
+            showPDFDisplay(false);
+            showFallback(true);
+            currentMethod = 'fallback';
+        }
+        
+        function openPDFDirect() {
+            console.log('🔗 Ouverture directe du PDF');
+            
+            // Essayer d'ouvrir le PDF dans un nouvel onglet
+            const pdfWindow = window.open('quranFR.pdf', '_blank');
+            
+            if (pdfWindow) {
+                updateMethodInfo('✅ PDF ouvert dans un nouvel onglet', 'success');
+            } else {
+                updateMethodInfo('❌ Impossible d\'ouvrir le PDF - Popup bloqué ?', 'error');
+                
+                // Fallback : créer un lien de téléchargement
+                const link = document.createElement('a');
+                link.href = 'quranFR.pdf';
+                link.target = '_blank';
+                link.click();
+            }
+        }
+        
+        function downloadPDF() {
+            console.log('⬇️ Téléchargement du PDF');
+            
+            const link = document.createElement('a');
+            link.href = 'quranFR.pdf';
+            link.download = 'Le-Noble-Coran-Francais.pdf';
+            link.click();
+            
+            updateMethodInfo('⬇️ Téléchargement du PDF lancé', 'success');
+        }
+        
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                pdfContainer.requestFullscreen().catch(err => {
+                    console.error('Erreur plein écran:', err);
+                    updateMethodInfo('❌ Impossible de passer en plein écran', 'error');
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+        
+        async function initializeReader() {
+            console.log('🎯 Initialisation du lecteur local');
+            updateMethodInfo('🚀 Initialisation du lecteur PDF...', 'info');
+
+            // Vérifier si le fichier PDF existe (approximatif)
+            const img = new Image();
+            img.onload = () => {
+                console.log('✅ Fichier PDF probablement accessible');
+            };
+            img.onerror = () => {
+                console.log('⚠️ Impossible de vérifier l\'existence du PDF');
+            };
+            img.src = 'quranFR.pdf';
+
+            showLoading(true);
+
+            // Essayer automatiquement les méthodes dans l'ordre
+            updateMethodInfo('📄 Tentative d\'affichage du PDF...', 'info');
+
+            // Essayer embed d'abord
+            setTimeout(async () => {
+                const embedWorks = await tryEmbedAuto();
+                if (embedWorks) return;
+
+                // Si embed ne fonctionne pas, essayer object
+                const objectWorks = await tryObjectAuto();
+                if (objectWorks) return;
+
+                // Si object ne fonctionne pas, essayer iframe
+                const iframeWorks = await tryIframeAuto();
+                if (iframeWorks) return;
+
+                // Si rien ne fonctionne, afficher les options
+                showFallbackOptions();
+            }, 1000);
+        }
+
+        async function tryEmbedAuto() {
+            console.log('📄 Essai automatique avec embed...');
+
+            showLoading(false);
+            showFallback(false);
+            showPDFDisplay(true);
+            clearPDFDisplay();
+
+            const embed = document.createElement('embed');
+            embed.src = 'quranFR.pdf';
+            embed.type = 'application/pdf';
+            embed.className = 'pdf-viewer';
+            embed.style.width = '100%';
+            embed.style.height = '80vh';
+
+            pdfDisplay.appendChild(embed);
+
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    if (embed.offsetHeight > 100) {
+                        updateMethodInfo('✅ PDF affiché avec succès', 'success');
+                        currentMethod = 'embed';
+                        resolve(true);
+                    } else {
+                        console.log('❌ Embed ne fonctionne pas');
+                        resolve(false);
+                    }
+                }, 3000);
+            });
+        }
+
+        async function tryObjectAuto() {
+            console.log('📋 Essai automatique avec object...');
+
+            clearPDFDisplay();
+
+            const object = document.createElement('object');
+            object.data = 'quranFR.pdf';
+            object.type = 'application/pdf';
+            object.className = 'pdf-viewer';
+            object.style.width = '100%';
+            object.style.height = '80vh';
+            object.innerHTML = '<p>Chargement du PDF...</p>';
+
+            pdfDisplay.appendChild(object);
+
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    if (object.offsetHeight > 100) {
+                        updateMethodInfo('✅ PDF affiché avec succès', 'success');
+                        currentMethod = 'object';
+                        resolve(true);
+                    } else {
+                        console.log('❌ Object ne fonctionne pas');
+                        resolve(false);
+                    }
+                }, 3000);
+            });
+        }
+
+        async function tryIframeAuto() {
+            console.log('🖼️ Essai automatique avec iframe...');
+
+            clearPDFDisplay();
+
+            const iframe = document.createElement('iframe');
+            iframe.src = 'quranFR.pdf';
+            iframe.className = 'pdf-viewer';
+            iframe.style.width = '100%';
+            iframe.style.height = '80vh';
+            iframe.style.border = 'none';
+
+            pdfDisplay.appendChild(iframe);
+
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    updateMethodInfo('✅ PDF affiché (fonctionnalités limitées)', 'warning');
+                    currentMethod = 'iframe';
+                    resolve(true);
+                }, 2000);
+            });
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📄 DOM chargé');
+            
+            // Configurer les événements
+            const startReadingBtn = document.getElementById('startReading');
+            if (startReadingBtn) {
+                startReadingBtn.onclick = () => {
+                    document.getElementById('lecture').scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(initializeReader, 500);
+                };
+            }
+            
+            const openPDFDirectBtn = document.getElementById('openPDFDirect');
+            if (openPDFDirectBtn) {
+                openPDFDirectBtn.onclick = openPDFDirect;
+            }
+            
+            const downloadPDFBtn = document.getElementById('downloadPDF');
+            if (downloadPDFBtn) {
+                downloadPDFBtn.onclick = downloadPDF;
+            }
+            
+            console.log('✅ Événements configurés');
+
+            // Afficher un message d'accueil
+            updateMethodInfo('📖 Prêt pour la lecture du Noble Coran - Cliquez sur "Commencer la lecture"', 'success');
+            showLoading(false);
+            showFallback(true);
+        });
+        
+        // Gestion des erreurs
+        window.addEventListener('error', (e) => {
+            console.error('❌ Erreur:', e.error);
+        });
+        
+        console.log('📖 Script de lecture locale chargé');
+    </script>
+</body>
+</html>

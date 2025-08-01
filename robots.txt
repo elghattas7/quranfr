@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://votre-domaine.com/sitemap.xml
+
+# Optimisations pour les moteurs de recherche
+Allow: /index.html
+Allow: /styles/
+Allow: /js/
+Allow: /images/
+
+# Fichiers à ne pas indexer
+Disallow: /sw.js
+Disallow: /*.pdf$
+
+# Délai entre les requêtes (en secondes)
+Crawl-delay: 1
